@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BloxX.TutorialPage"
+             Title="Tutorial"
+             BackgroundColor="#0f0c29">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="25" HorizontalOptions="Center" VerticalOptions="Center">
+
+            <!-- Title -->
+            <Label Text="🎮 Welcome to Blox Battle!" 
+                   FontSize="26"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold"/>
+
+            <!-- Instructions -->
+            <Label Text="1️⃣ Select a row by tapping it." 
+                   TextColor="White" FontSize="18" HorizontalOptions="Center"/>
+            <Label Text="2️⃣ Tap blocks to remove them." 
+                   TextColor="White" FontSize="18" HorizontalOptions="Center"/>
+            <Label Text="3️⃣ Remove the last block to win!" 
+                   TextColor="White" FontSize="18" HorizontalOptions="Center"/>
+            <Label Text="⚡ You can only select blocks from the same row during your turn." 
+                   TextColor="White" FontSize="16" HorizontalOptions="Center"/>
+            <Label Text="⏱️ Watch the timer and plan carefully!" 
+                   TextColor="White" FontSize="16" HorizontalOptions="Center"/>
+
+            <!-- Example Row -->
+            <StackLayout x:Name="BlockRow" Orientation="Horizontal" 
+                         HorizontalOptions="Center" Spacing="10" Margin="0,20">
+                <BoxView Color="#00d4ff" WidthRequest="40" HeightRequest="40" CornerRadius="5"/>
+                <BoxView Color="#00d4ff" WidthRequest="40" HeightRequest="40" CornerRadius="5"/>
+                <BoxView Color="#00d4ff" WidthRequest="40" HeightRequest="40" CornerRadius="5"/>
+                <BoxView Color="#00d4ff" WidthRequest="40" HeightRequest="40" CornerRadius="5"/>
+            </StackLayout>
+
+            <!-- Start Game Button -->
+            <Button Text="Start Game 🚀"
+                    BackgroundColor="#00d4ff"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    WidthRequest="200"
+                    HorizontalOptions="Center"
+                    Clicked="OnStartGameClicked"/>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,259 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BloxX.GamePage"
+             Title="Blox Battle"
+             BackgroundColor="#0f0c29">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="DeepSpace">#0f0c29</Color>
+            <Color x:Key="CosmicPurple">#24243e</Color>
+            <Color x:Key="NebulaBlue">#302b63</Color>
+            <Color x:Key="VioletPulse">#4a3f75</Color>
+            <Color x:Key="ElectricBlue">#00d4ff</Color>
+            <Color x:Key="LavenderGlow">#a78bfa</Color>
+            <Color x:Key="CrystalTeal">#38bdf8</Color>
+            <Color x:Key="MagentaPop">#c084fc</Color>
+            <Color x:Key="SuccessGreen">#4ade80</Color>
+            <Color x:Key="WarningRed">#f87171</Color>
+
+            <Style x:Key="HeaderLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource CrystalTeal}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="GameButton" TargetType="Button">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="45" />
+                <Setter Property="CornerRadius" Value="22" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+
+            <Style x:Key="BlockButton" TargetType="Button">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="WidthRequest" Value="45" />
+                <Setter Property="HeightRequest" Value="45" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <Grid BackgroundColor="{StaticResource DeepSpace}">
+
+           
+            <BoxView x:Name="PulseCircle1"
+                     Color="{StaticResource NebulaBlue}"
+                     Opacity="0.2"
+                     WidthRequest="80"
+                     HeightRequest="80"
+                     CornerRadius="40"
+                     HorizontalOptions="Start"
+                     VerticalOptions="Start"
+                     TranslationX="-20"
+                     TranslationY="-20"/>
+
+            <BoxView x:Name="PulseCircle2"
+                     Color="{StaticResource MagentaPop}"
+                     Opacity="0.15"
+                     WidthRequest="60"
+                     HeightRequest="60"
+                     CornerRadius="30"
+                     HorizontalOptions="End"
+                     VerticalOptions="End"
+                     TranslationX="20"
+                     TranslationY="20"/>
+
+            <ScrollView>
+                <StackLayout Padding="15" Spacing="12">
+
+                    <Frame x:Name="TurnIndicatorFrame"
+                           BackgroundColor="{StaticResource SuccessGreen}"
+                           CornerRadius="20"
+                           Padding="15,10"
+                           Margin="0,0,0,5"
+                           HasShadow="True">
+                        <Label x:Name="TurnIndicator"
+                               Text="🚀 YOUR TURN"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="White" />
+                    </Frame>
+
+                    
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="20">
+                        <Frame BackgroundColor="{StaticResource CosmicPurple}"
+                               CornerRadius="12"
+                               Padding="10,6"
+                               HasShadow="True">
+                            <Label x:Name="DifficultyLabel"
+                                   Text="Easy (30s) ⚡"
+                                   FontSize="12"
+                                   TextColor="{StaticResource LavenderGlow}"
+                                   HorizontalOptions="Center" />
+                        </Frame>
+
+                        <Frame BackgroundColor="{StaticResource VioletPulse}"
+                               CornerRadius="12"
+                               Padding="10,6"
+                               HasShadow="True">
+                            <Label x:Name="TimerLabel"
+                                   Text="⏱️ 30s"
+                                   FontSize="12"
+                                   TextColor="White"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center" />
+                        </Frame>
+                    </StackLayout>
+
+            
+                    <Frame BackgroundColor="{StaticResource NebulaBlue}"
+                           CornerRadius="15"
+                           Padding="12,8"
+                           Margin="40,0,40,5"
+                           HasShadow="True">
+                        <Label x:Name="PlayerNameLabel"
+                               Text="👤 Cosmic Warrior"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center" />
+                    </Frame>
+
+                    
+                    <Frame BackgroundColor="{StaticResource CosmicPurple}"
+                           BorderColor="{StaticResource ElectricBlue}"
+                           CornerRadius="18"
+                           Padding="15,10"
+                           Margin="20,5,20,10"
+                           HasShadow="True">
+                        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="25">
+                            <StackLayout HorizontalOptions="Center" Spacing="2">
+                                <Label Text="🎯 YOU"
+                                       FontSize="11"
+                                       TextColor="{StaticResource CrystalTeal}"
+                                       HorizontalOptions="Center"/>
+                                <Label x:Name="lblUserScore"
+                                       Text="0"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource SuccessGreen}"
+                                       HorizontalOptions="Center"/>
+                            </StackLayout>
+
+                            <Label Text="⚡"
+                                   FontSize="16"
+                                   TextColor="{StaticResource LavenderGlow}"
+                                   VerticalOptions="Center"/>
+
+                            <StackLayout HorizontalOptions="Center" Spacing="2">
+                                <Label Text="🤖 APP"
+                                       FontSize="11"
+                                       TextColor="{StaticResource CrystalTeal}"
+                                       HorizontalOptions="Center"/>
+                                <Label x:Name="lblAppScore"
+                                       Text="0"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource MagentaPop}"
+                                       HorizontalOptions="Center"/>
+                            </StackLayout>
+                        </StackLayout>
+                    </Frame>
+
+                    
+                    <Label Text="🎮 Select a row, then tap blocks to remove"
+                           FontSize="13"
+                           TextColor="{StaticResource LavenderGlow}"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,5" />
+
+            
+                    <StackLayout Spacing="8">
+                        <Label Text="🌟 ROW 1"
+                               Style="{StaticResource HeaderLabel}" />
+                        <StackLayout x:Name="Row1"
+                                     Orientation="Horizontal"
+                                     HorizontalOptions="Center"
+                                     Spacing="8">
+                            <Button x:Name="Row1Block1" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource CrystalTeal}" Clicked="OnBlockClicked" />
+                            <Button x:Name="Row1Block2" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource CrystalTeal}" Clicked="OnBlockClicked" />
+                            <Button x:Name="Row1Block3" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource CrystalTeal}" Clicked="OnBlockClicked" />
+                        </StackLayout>
+                    </StackLayout>
+
+                 
+                    <StackLayout Spacing="8">
+                        <Label Text="✨ ROW 2"
+                               Style="{StaticResource HeaderLabel}" />
+                        <StackLayout x:Name="Row2"
+                                     Orientation="Horizontal"
+                                     HorizontalOptions="Center"
+                                     Spacing="8">
+                            <Button x:Name="Row2Block1" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource ElectricBlue}" Clicked="OnBlockClicked" />
+                            <Button x:Name="Row2Block2" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource ElectricBlue}" Clicked="OnBlockClicked" />
+                            <Button x:Name="Row2Block3" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource ElectricBlue}" Clicked="OnBlockClicked" />
+                            <Button x:Name="Row2Block4" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource ElectricBlue}" Clicked="OnBlockClicked" />
+                        </StackLayout>
+                    </StackLayout>
+
+                  
+                    <StackLayout Spacing="8">
+                        <Label Text="🚀 ROW 3"
+                               Style="{StaticResource HeaderLabel}" />
+                        <StackLayout x:Name="Row3"
+                                     Orientation="Horizontal"
+                                     HorizontalOptions="Center"
+                                     Spacing="8">
+                            <Button x:Name="Row3Block1" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource MagentaPop}" Clicked="OnBlockClicked" />
+                            <Button x:Name="Row3Block2" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource MagentaPop}" Clicked="OnBlockClicked" />
+                            <Button x:Name="Row3Block3" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource MagentaPop}" Clicked="OnBlockClicked" />
+                            <Button x:Name="Row3Block4" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource MagentaPop}" Clicked="OnBlockClicked" />
+                            <Button x:Name="Row3Block5" Text="💎" Style="{StaticResource BlockButton}" BackgroundColor="{StaticResource MagentaPop}" Clicked="OnBlockClicked" />
+                        </StackLayout>
+                    </StackLayout>
+
+               
+                    <Button x:Name="RemoveButton"
+                            Text="🎯 SELECT A ROW FIRST"
+                            Style="{StaticResource GameButton}"
+                            BackgroundColor="{StaticResource CosmicPurple}"
+                            Margin="0,20,0,5"
+                            Clicked="OnRemoveClicked"
+                            IsEnabled="False" />
+
+                    <Button x:Name="ResetButton"
+                            Text="🔄 COSMIC RESET"
+                            Style="{StaticResource GameButton}"
+                            BackgroundColor="{StaticResource VioletPulse}"
+                            Margin="0,5,0,0"
+                            Clicked="OnResetClicked" />
+
+                   
+                    <StackLayout Margin="0,15,0,0" Spacing="4">
+                        <Label Text="Remove the last block to win! 🌠"
+                               FontSize="11"
+                               TextColor="{StaticResource LavenderGlow}"
+                               HorizontalOptions="Center"
+                               Opacity="0.8" />
+                        <StackLayout Orientation="Horizontal"
+                                     HorizontalOptions="Center"
+                                     Spacing="10">
+                            <Label Text="✨" FontSize="12" Opacity="0.6"/>
+                            <Label Text="⭐" FontSize="10" Opacity="0.8"/>
+                            <Label Text="💫" FontSize="14" Opacity="0.5"/>
+                        </StackLayout>
+                    </StackLayout>
+
+                </StackLayout>
+            </ScrollView>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

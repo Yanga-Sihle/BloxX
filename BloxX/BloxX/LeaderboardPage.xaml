@@ -1,0 +1,251 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BloxX.LeaderboardPage"
+             Title="Cosmic Leaderboard"
+             BackgroundColor="#0f0c29">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+        
+            <Color x:Key="DeepSpace">#0f0c29</Color>
+            <Color x:Key="CosmicPurple">#24243e</Color>
+            <Color x:Key="NebulaBlue">#302b63</Color>
+            <Color x:Key="VioletPulse">#4a3f75</Color>
+            <Color x:Key="ElectricBlue">#00d4ff</Color>
+            <Color x:Key="LavenderGlow">#a78bfa</Color>
+            <Color x:Key="CrystalTeal">#38bdf8</Color>
+            <Color x:Key="MagentaPop">#c084fc</Color>
+            <Color x:Key="SuccessGreen">#4ade80</Color>
+
+            <Style x:Key="HeaderLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="TextColor" Value="{StaticResource ElectricBlue}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="Margin" Value="0,0,0,20" />
+            </Style>
+
+            <Style x:Key="GameButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource VioletPulse}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="50" />
+                <Setter Property="CornerRadius" Value="25" />
+                <Setter Property="Margin" Value="40,10" />
+            </Style>
+
+            <Style x:Key="TableHeader" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource CrystalTeal}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="TableRow" TargetType="Label">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <Grid BackgroundColor="{StaticResource DeepSpace}">
+
+           
+            <BoxView x:Name="PulseCircle1" 
+                     Color="{StaticResource NebulaBlue}" 
+                     Opacity="0.2"
+                     WidthRequest="80"
+                     HeightRequest="80"
+                     CornerRadius="40"
+                     HorizontalOptions="Start"
+                     VerticalOptions="Start"
+                     TranslationX="-20"
+                     TranslationY="-20"/>
+
+            <BoxView x:Name="PulseCircle2" 
+                     Color="{StaticResource MagentaPop}" 
+                     Opacity="0.15"
+                     WidthRequest="60"
+                     HeightRequest="60"
+                     CornerRadius="30"
+                     HorizontalOptions="End"
+                     VerticalOptions="End"
+                     TranslationX="20"
+                     TranslationY="20"/>
+
+            <ScrollView>
+                <StackLayout Padding="20" Spacing="15">
+
+                   
+                    <Frame BackgroundColor="{StaticResource CosmicPurple}" 
+                           BorderColor="{StaticResource ElectricBlue}"
+                           CornerRadius="20" 
+                           Padding="20,15"
+                           Margin="0,0,0,10"
+                           HasShadow="True">
+                        <StackLayout HorizontalOptions="Center" Spacing="5">
+                            <Label Text="🏆 COSMIC LEADERBOARD 🏆"
+                                   Style="{StaticResource HeaderLabel}" />
+                            <Label Text="Fastest Block Warriors in the Galaxy"
+                                   FontSize="14"
+                                   TextColor="{StaticResource LavenderGlow}"
+                                   HorizontalOptions="Center"
+                                   Opacity="0.9" />
+                        </StackLayout>
+                    </Frame>
+
+                   
+                    <Frame BackgroundColor="{StaticResource NebulaBlue}" 
+                           CornerRadius="15" 
+                           Padding="15,10"
+                           Margin="20,0,20,10"
+                           HasShadow="True">
+                        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="30">
+                            <StackLayout HorizontalOptions="Center" Spacing="2">
+                                <Label Text="🌟 TOTAL PLAYERS" 
+                                       FontSize="11" 
+                                       TextColor="{StaticResource CrystalTeal}"
+                                       HorizontalOptions="Center"/>
+                                <Label x:Name="TotalPlayersLabel"
+                                       Text="0" 
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource SuccessGreen}"
+                                       HorizontalOptions="Center"/>
+                            </StackLayout>
+
+                            <StackLayout HorizontalOptions="Center" Spacing="2">
+                                <Label Text="⚡ BEST TIME" 
+                                       FontSize="11" 
+                                       TextColor="{StaticResource CrystalTeal}"
+                                       HorizontalOptions="Center"/>
+                                <Label x:Name="BestTimeLabel"
+                                       Text="0s" 
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource ElectricBlue}"
+                                       HorizontalOptions="Center"/>
+                            </StackLayout>
+                        </StackLayout>
+                    </Frame>
+
+                    
+                    <Frame BackgroundColor="{StaticResource CosmicPurple}" 
+                           BorderColor="{StaticResource LavenderGlow}"
+                           CornerRadius="20" 
+                           Padding="0"
+                           Margin="10,0,10,10"
+                           HasShadow="True">
+
+                        <StackLayout Spacing="0">
+                         
+                            <Grid ColumnDefinitions="2*,*,*"
+                                  BackgroundColor="{StaticResource VioletPulse}"
+                                  Padding="15,12">
+                                
+                                <Label Text="👤 WARRIOR" 
+                                       Style="{StaticResource TableHeader}" />
+                                <Label Text="⏱️ BEST TIME" 
+                                       Grid.Column="1" 
+                                       Style="{StaticResource TableHeader}"
+                                       HorizontalTextAlignment="Center"/>
+                                <Label Text="📅 LAST BATTLE" 
+                                       Grid.Column="2" 
+                                       Style="{StaticResource TableHeader}"
+                                       HorizontalTextAlignment="End"/>
+                            </Grid>
+
+                           
+                            <CollectionView x:Name="LeaderboardList" 
+                                          SelectionMode="None"
+                                          BackgroundColor="Transparent">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="2*,*,*" 
+                                              Padding="15,10"
+                                              BackgroundColor="Transparent">
+
+                                           
+                                            <Label Text="{Binding Name}" 
+                                                   Style="{StaticResource TableRow}"
+                                                   VerticalOptions="Center"
+                                                   LineBreakMode="TailTruncation"/>
+
+                                           
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding BestTimeFormatted}"
+                                                   Style="{StaticResource TableRow}"
+                                                   HorizontalTextAlignment="Center"
+                                                   VerticalOptions="Center" />
+
+                                           
+                                            <Label Grid.Column="2"
+                                                   Text="{Binding LastPlayedPretty}"
+                                                   Style="{StaticResource TableRow}"
+                                                   HorizontalTextAlignment="End"
+                                                   VerticalOptions="Center"
+                                                   FontSize="11"
+                                                   Opacity="0.8" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+
+                                <CollectionView.EmptyView>
+                                    <StackLayout HorizontalOptions="Center" 
+                                               VerticalOptions="Center"
+                                               Padding="40"
+                                               Spacing="15">
+                                        <Label Text="🌌" 
+                                               FontSize="40"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="No Cosmic Warriors Yet!" 
+                                               FontSize="16"
+                                               TextColor="{StaticResource LavenderGlow}"
+                                               HorizontalOptions="Center"/>
+                                        <Label Text="Be the first to conquer the blocks! 🚀" 
+                                               FontSize="12"
+                                               TextColor="{StaticResource CrystalTeal}"
+                                               HorizontalOptions="Center"
+                                               Opacity="0.8"/>
+                                    </StackLayout>
+                                </CollectionView.EmptyView>
+                            </CollectionView>
+                        </StackLayout>
+                    </Frame>
+
+                   
+                    <Button x:Name="RefreshButton"
+                            Text="🔄 REFRESH COSMIC DATA"
+                            Style="{StaticResource GameButton}"
+                            BackgroundColor="{StaticResource MagentaPop}"
+                            Clicked="OnRefreshClicked" />
+
+                    <Button Text="🌠 BACK TO BATTLE"
+                            Style="{StaticResource GameButton}"
+                            BackgroundColor="{StaticResource NebulaBlue}"
+                            Clicked="OnBackClicked" />
+
+                    
+                    <StackLayout Margin="0,20,0,0" Spacing="8">
+                        <Label Text="Every second counts in the cosmic arena! ⚡" 
+                               FontSize="12"
+                               TextColor="{StaticResource LavenderGlow}"
+                               HorizontalOptions="Center"
+                               Opacity="0.8" />
+                        <StackLayout Orientation="Horizontal" 
+                                   HorizontalOptions="Center" 
+                                   Spacing="12">
+                            <Label Text="✨" FontSize="14" Opacity="0.6"/>
+                            <Label Text="⭐" FontSize="12" Opacity="0.8"/>
+                            <Label Text="💫" FontSize="16" Opacity="0.5"/>
+                            <Label Text="🌙" FontSize="10" Opacity="0.7"/>
+                        </StackLayout>
+                    </StackLayout>
+
+                </StackLayout>
+            </ScrollView>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

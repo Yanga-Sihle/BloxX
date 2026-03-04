@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BloxX.BloxXPage"
+             BackgroundColor="#1a1a2e">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="TitleLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="42" />
+                <Setter Property="TextColor" Value="#e94560" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="Margin" Value="0,0,0,40" />
+            </Style>
+
+            <Style x:Key="GameButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#e94560" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="60" />
+                <Setter Property="CornerRadius" Value="30" />
+                <Setter Property="Margin" Value="20,10" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <Grid BackgroundColor="#1a1a2e">
+           
+            <BoxView Color="#16213e" Opacity="0.8" />
+
+            <StackLayout VerticalOptions="Center" Spacing="0" Padding="20">
+
+                <Label x:Name="TitleLabel" 
+                       Text="🎮 BLOX BATTLE 🎮"
+                       Style="{StaticResource TitleLabel}" />
+
+                
+                <Button Text="🚀 PLAY GAME" 
+                        Style="{StaticResource GameButton}"
+                        Clicked="OnPlayGameClicked" />
+
+              
+                <Button Text="⚙️ SETTINGS" 
+                        Style="{StaticResource GameButton}"
+                        BackgroundColor="#0f3460"
+                        Clicked="OnSettingsClicked" />
+
+              
+                <Button Text="🚪 EXIT" 
+                        Style="{StaticResource GameButton}"
+                        BackgroundColor="#533483"
+                        Clicked="OnExitClicked" />
+
+            
+                <Label Text="Ready for adventure? 🎯"
+                       TextColor="#8de2e0"
+                       FontSize="14"
+                       HorizontalOptions="Center"
+                       Margin="0,40,0,0"
+                       Opacity="0.7" />
+            </StackLayout>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

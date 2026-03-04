@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BloxX.MainPage"
+             Title="Blox Battle"
+             BackgroundColor="#0f0c29">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <Color x:Key="DeepSpace">#0f0c29</Color>
+            <Color x:Key="CosmicPurple">#24243e</Color>
+            <Color x:Key="NebulaBlue">#302b63</Color>
+            <Color x:Key="VioletPulse">#4a3f75</Color>
+            <Color x:Key="ElectricBlue">#00d4ff</Color>
+            <Color x:Key="LavenderGlow">#a78bfa</Color>
+            <Color x:Key="CrystalTeal">#38bdf8</Color>
+            <Color x:Key="MagentaPop">#c084fc</Color>
+
+            <Style x:Key="TitleLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="32" />
+                <Setter Property="TextColor" Value="{StaticResource ElectricBlue}" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="Margin" Value="0,0,0,25" />
+            </Style>
+
+            <Style x:Key="GameButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource VioletPulse}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="52" />
+                <Setter Property="Margin" Value="25,6" />
+                <Setter Property="CornerRadius" Value="26" />
+            </Style>
+
+            <Style x:Key="PlayerEntry" TargetType="Entry">
+                <Setter Property="BackgroundColor" Value="{StaticResource CosmicPurple}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource LavenderGlow}" />
+                <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+                <Setter Property="HeightRequest" Value="48" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="Placeholder" Value="Enter your warrior name..." />
+            </Style>
+
+            <Style x:Key="EntryFrame" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="{StaticResource CosmicPurple}" />
+                <Setter Property="BorderColor" Value="{StaticResource LavenderGlow}" />
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="HasShadow" Value="False" />
+                <Setter Property="Padding" Value="10" />
+                <Setter Property="Margin" Value="20,0,20,20" />
+            </Style>
+
+            <Style x:Key="SubtitleLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="{StaticResource CrystalTeal}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="FooterLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="TextColor" Value="{StaticResource LavenderGlow}" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <Grid BackgroundColor="{StaticResource DeepSpace}">
+            <BoxView x:Name="PulseCircle1" 
+                     Color="{StaticResource NebulaBlue}" 
+                     Opacity="0.3"
+                     WidthRequest="100"
+                     HeightRequest="100"
+                     CornerRadius="50"
+                     HorizontalOptions="Start"
+                     VerticalOptions="Start"
+                     TranslationX="-30"
+                     TranslationY="-30"/>
+
+            <BoxView x:Name="PulseCircle2" 
+                     Color="{StaticResource MagentaPop}" 
+                     Opacity="0.2"
+                     WidthRequest="80"
+                     HeightRequest="80"
+                     CornerRadius="40"
+                     HorizontalOptions="End"
+                     VerticalOptions="End"
+                     TranslationX="30"
+                     TranslationY="30"/>
+
+            <ScrollView>
+                <StackLayout VerticalOptions="Center" Spacing="0" Padding="15">
+                    <Label x:Name="TitleLabel" 
+                           Text="🎮 BLOX BATTLE 🎮"
+                           Style="{StaticResource TitleLabel}" />
+
+                    <StackLayout Margin="20,0,20,10" Spacing="5">
+                        <Label Text="👤 WARRIOR NAME" 
+                               Style="{StaticResource SubtitleLabel}" />
+                        <Frame Style="{StaticResource EntryFrame}">
+                            <Entry x:Name="PlayerNameEntry"
+                                   Style="{StaticResource PlayerEntry}" />
+                        </Frame>
+                    </StackLayout>
+
+                    <Frame x:Name="DifficultyFrame"
+                           BackgroundColor="{StaticResource NebulaBlue}" 
+                           BorderColor="{StaticResource CrystalTeal}" 
+                           CornerRadius="15" 
+                           Padding="15,10"
+                           Margin="40,0,40,20"
+                           HasShadow="False"
+                           HorizontalOptions="Center">
+                        <Label x:Name="DifficultyLabel" 
+                               Text="Easy (30s) ⚡" 
+                               TextColor="White" 
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                    </Frame>
+
+                    <Button x:Name="PlayButton"
+                            Text="🚀 LAUNCH BATTLE" 
+                            Style="{StaticResource GameButton}"
+                            BackgroundColor="{StaticResource MagentaPop}"
+                            Clicked="OnPlayGameClicked" />
+
+                    <Button x:Name="LeaderboardButton"
+                            Text="🏆 Leaderboard" 
+                            Style="{StaticResource GameButton}"
+                            BackgroundColor="{StaticResource VioletPulse}"
+                            Clicked="OnLeaderboardClicked" />
+
+                    <Button x:Name="SettingsButton"
+                            Text="⚙️ Settings" 
+                            Style="{StaticResource GameButton}"
+                            BackgroundColor="{StaticResource NebulaBlue}"
+                            Clicked="OnSettingsClicked" />
+
+                    <Button x:Name="ExitButton"
+                            Text="🌌 EXIT STATION" 
+                            Style="{StaticResource GameButton}"
+                            BackgroundColor="{StaticResource CosmicPurple}"
+                            Clicked="OnExitClicked" />
+
+                    <StackLayout Margin="0,30,0,0" Spacing="8">
+                        <Label Text="Ready for cosmic block-smashing? 🌠" 
+                               Style="{StaticResource FooterLabel}" />
+                        <Label x:Name="VersionLabel"
+                               Text="✦ v1.0 • Powered by Stardust ✦" 
+                               Style="{StaticResource FooterLabel}"
+                               Opacity="0.7" />
+
+                        <StackLayout Orientation="Horizontal" 
+                                     HorizontalOptions="Center" 
+                                     Spacing="12"
+                                     Margin="0,10,0,0">
+                            <Label x:Name="Particle1" Text="✨" FontSize="16" Opacity="0.6"/>
+                            <Label x:Name="Particle2" Text="⭐" FontSize="14" Opacity="0.8"/>
+                            <Label x:Name="Particle3" Text="💫" FontSize="18" Opacity="0.5"/>
+                            <Label x:Name="Particle4" Text="🌙" FontSize="12" Opacity="0.7"/>
+                        </StackLayout>
+                    </StackLayout>
+                </StackLayout>
+            </ScrollView>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
